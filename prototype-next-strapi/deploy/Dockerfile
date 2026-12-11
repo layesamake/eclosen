@@ -31,6 +31,8 @@ FROM base AS cms
 ENV NODE_ENV=production
 RUN npm ci --omit=dev --no-audit --no-fund
 COPY --from=cms-build --chown=node:node /app/cms ./cms
+RUN install -d -o node -g node -m 0755 /app/cms/database/migrations /app/cms/public/uploads \
+    && chown node:node /app/cms
 USER node
 EXPOSE 1337
 CMD ["npm", "run", "start", "--workspace", "@eclosen/strapi"]
