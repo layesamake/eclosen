@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_editorial_sections",
+  "info": {
+    "displayName": "Section"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "eclosen-next-strapi",
+  "private": true,
+  "workspaces": ["web", "cms"],
+  "engines": { "node": ">=22.0.0 <27" },
+  "scripts": {
+    "postinstall": "node scripts/patch-koa-session.cjs",
+    "db": "node scripts/postgres.mjs",
+    "setup:local": "node scripts/setup-local.mjs",
+    "seed": "npm run seed --workspace @eclosen/strapi",
+    "cms": "npm run develop --workspace @eclosen/strapi",
+    "web": "npm run dev --workspace @eclosen/next",
+    "build": "npm run build --workspace @eclosen/next",
+    "check": "npm run check --workspace @eclosen/next"
+  },
+  "overrides": {
+    "@strapi/core": { "koa-body": "8.0.1", "glob": "15.0.3" },
+    "@strapi/cloud-cli": { "minimatch": "11.0.12" },
+    "@strapi/types": { "koa-body": "8.0.1" },
+    "koa-session": { "zod": "4.6.7" },
+    "@hono/node-server": "2.1.11",
+    "css-select": { "css-what": "8.1.0" },
+    "tar": "8.1.7",
+    "react-router-dom": "7.18.7"
+  },
+  "devDependencies": {
+    "embedded-postgres": "17.12.0-beta.19"
+  }
+}

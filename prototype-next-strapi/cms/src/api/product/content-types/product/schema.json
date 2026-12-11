@@ -1,0 +1,95 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Produit"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "couveuses",
+        "eclosoirs",
+        "poussinieres",
+        "batteries",
+        "accessoires"
+      ],
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "reference": {
+      "type": "string"
+    },
+    "photos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "capacity": {
+      "type": "component",
+      "component": "equipment.capacity",
+      "repeatable": false
+    },
+    "species": {
+      "type": "json"
+    },
+    "automation": {
+      "type": "enumeration",
+      "enum": [
+        "automatique",
+        "semi-automatique",
+        "manuel"
+      ]
+    },
+    "features": {
+      "type": "json"
+    },
+    "usages": {
+      "type": "json"
+    },
+    "compatible": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::product.product"
+    },
+    "price": {
+      "type": "integer",
+      "min": 0
+    },
+    "availability": {
+      "type": "enumeration",
+      "enum": [
+        "disponible",
+        "sur-commande",
+        "rupture",
+        "a-confirmer"
+      ]
+    },
+    "keywords": {
+      "type": "string"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

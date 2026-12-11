@@ -1,0 +1,67 @@
+name: eclosen
+
+services:
+  postgres:
+    image: postgres:17.12-bookworm
+    restart: unless-stopped
+    env_file: ${ECLOSEN_ENV_DIR:?ECLOSEN_ENV_DIR requis}/.env.postgres
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./init-postgres.sh:/docker-entrypoint-initdb.d/10-eclosen.sh:ro
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  cms:
+    image: eclosen-cms:${ECLOSEN_RELEASE:?ECLOSEN_RELEASE requis}
+    build: { context: .., dockerfile: deploy/Dockerfile, target: cms }
+    restart: unless-stopped
+    env_file: ${ECLOSEN_ENV_DIR:?ECLOSEN_ENV_DIR requis}/.env.cms
+    environment: { HOST: 0.0.0.0, PORT: '1337', DATABASE_HOST: postgres, DATABASE_PORT: '5432' }
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [application, database]
+    ports: ['127.0.0.1:${ECLOSEN_CMS_PORT:-1337}:1337']
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:1337/_health').then(r=>process.exit(r.status===204?0:1),()=>process.exit(1))"]
+      interval: 5s
+      start_period: 30s
+      timeout: 4s
+      retries: 25
+
+  web:
+    image: eclosen-web:${ECLOSEN_RELEASE:?ECLOSEN_RELEASE requis}
+    build: { context: .., dockerfile: deploy/Dockerfile, target: web }
+    restart: unless-stopped
+    env_file: ${ECLOSEN_ENV_DIR:?ECLOSEN_ENV_DIR requis}/.env.web
+    environment: { STRAPI_URL: 'http://cms:1337', ECLOSEN_RELEASE: '${ECLOSEN_RELEASE}' }
+    depends_on:
+      cms: { condition: service_healthy }
+    networks: [application, edge]
+    ports: ['127.0.0.1:${ECLOSEN_WEB_PORT:-3000}:3000']
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0
+    profiles: [edge]
+    command: [tunnel, --no-autoupdate, run]
+    restart: unless-stopped
+    env_file: ${ECLOSEN_ENV_DIR:?ECLOSEN_ENV_DIR requis}/.env.tunnel
+    depends_on:
+      web: { condition: service_healthy }
+    networks: [edge]
+
+networks:
+  application:
+  edge:
+  database: { internal: true }
+
+volumes:
+  postgres:

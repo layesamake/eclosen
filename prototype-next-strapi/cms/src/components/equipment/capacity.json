@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_equipment_capacities",
+  "info": {
+    "displayName": "Capacité"
+  },
+  "attributes": {
+    "value": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "unit": {
+      "type": "enumeration",
+      "enum": [
+        "oeufs",
+        "volailles"
+      ],
+      "required": true
+    },
+    "pending": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

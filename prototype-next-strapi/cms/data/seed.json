@@ -1,0 +1,283 @@
+{
+  "products": [
+    {
+      "slug": "batterie-elevage",
+      "name": "Batterie d’élevage",
+      "category": "batteries",
+      "description": "Structure d’élevage à choisir selon le nombre de volailles et les dimensions de votre espace.",
+      "usages": [
+        "petit-elevage",
+        "professionnel"
+      ],
+      "keywords": "batteries cage",
+      "published": true
+    },
+    {
+      "slug": "brumisateur",
+      "name": "Brumisateur",
+      "description": "Accessoire pour la gestion de l’humidité. Faites confirmer sa compatibilité.",
+      "features": [
+        "humidite",
+        "brumisation"
+      ],
+      "category": "accessoires",
+      "published": true
+    },
+    {
+      "slug": "couveuse-140-oeufs",
+      "name": "Couveuse 140 œufs",
+      "category": "couveuses",
+      "description": "Un format compact pour démarrer votre projet d’incubation. Demandez à ECLOSEN de confirmer la capacité selon vos œufs et la configuration disponible.",
+      "capacity": {
+        "value": 140,
+        "unit": "oeufs",
+        "pending": true
+      },
+      "automation": "automatique",
+      "usages": [
+        "petit-elevage",
+        "incubation"
+      ],
+      "keywords": "incubateur oeuf compact",
+      "featured": true,
+      "published": true
+    },
+    {
+      "slug": "couveuse-352-oeufs",
+      "name": "Couveuse 352 œufs",
+      "category": "couveuses",
+      "description": "Une couveuse à plateaux pour des lots plus importants. Renseignez votre espèce et votre volume pour obtenir une configuration adaptée.",
+      "capacity": {
+        "value": 352,
+        "unit": "oeufs",
+        "pending": true
+      },
+      "automation": "automatique",
+      "features": [
+        "retournement",
+        "temperature",
+        "humidite"
+      ],
+      "usages": [
+        "professionnel",
+        "incubation"
+      ],
+      "keywords": "incubateur oeuf grande capacite",
+      "featured": true,
+      "published": true
+    },
+    {
+      "slug": "couveuse-a-paniers",
+      "name": "Couveuse à paniers",
+      "category": "couveuses",
+      "description": "Une vue de notre équipement et de son aménagement intérieur. L’équipe ECLOSEN vous accompagne dans le choix des paniers et de la capacité.",
+      "usages": [
+        "incubation"
+      ],
+      "featured": true,
+      "photos": [
+        {
+          "file": "couveuse-interieur-4x5.png",
+          "alt": "Couveuse ECLOSEN ouverte, avec ses plateaux et son panneau de commande"
+        },
+        {
+          "file": "couveuse-exterieur-4x5.png",
+          "alt": "Vue de face d’une couveuse ECLOSEN et de ses paniers"
+        }
+      ],
+      "published": true
+    },
+    {
+      "slug": "eclosoir",
+      "name": "Éclosoir pour volailles",
+      "category": "eclosoirs",
+      "description": "Équipement dédié à l’éclosion. Contactez l’équipe pour choisir les paniers et le format adaptés à votre projet.",
+      "usages": [
+        "eclosion"
+      ],
+      "keywords": "paniers eclosoir",
+      "published": true
+    },
+    {
+      "slug": "panier-eclosion",
+      "name": "Panier d’éclosion",
+      "description": "Panier pour la phase d’éclosion. Vérifiez les dimensions avec ECLOSEN.",
+      "usages": [
+        "eclosion"
+      ],
+      "category": "accessoires",
+      "published": true
+    },
+    {
+      "slug": "plateau-retournement",
+      "name": "Plateau de retournement",
+      "description": "Plateau de couveuse à choisir selon le modèle et le format des œufs.",
+      "features": [
+        "retournement"
+      ],
+      "category": "accessoires",
+      "published": true
+    },
+    {
+      "slug": "poussiniere",
+      "name": "Poussinière",
+      "category": "poussinieres",
+      "description": "Équipement pour le démarrage des poussins. ECLOSEN vous conseille en fonction de votre espace et de votre lot.",
+      "usages": [
+        "demarrage"
+      ],
+      "keywords": "poussins demarrage elevage",
+      "published": true
+    },
+    {
+      "slug": "resistance-chauffante",
+      "name": "Résistance chauffante",
+      "description": "Pièce de chauffe à sélectionner selon le modèle de couveuse.",
+      "features": [
+        "temperature"
+      ],
+      "category": "accessoires",
+      "published": true
+    },
+    {
+      "slug": "thermostat",
+      "name": "Thermostat",
+      "description": "Régulateur pour le contrôle de la température de votre équipement.",
+      "features": [
+        "temperature"
+      ],
+      "category": "accessoires",
+      "published": true
+    }
+  ],
+  "services": [
+    {
+      "slug": "formation",
+      "name": "Formation à l’incubation et à l’élevage",
+      "icon": "school",
+      "summary": "Prenez en main votre équipement et apprenez à suivre vos premières couvées.",
+      "audience": "Éleveurs débutants ou expérimentés qui souhaitent prendre en main une couveuse.",
+      "steps": [
+        "Identifier les commandes et vérifier votre modèle.",
+        "Apprendre à suivre un cycle et à consigner vos observations.",
+        "Poser vos questions à l’équipe après la prise en main."
+      ],
+      "published": true,
+      "editorialOrder": 0
+    },
+    {
+      "slug": "mise-en-service",
+      "name": "Mise en service sur site",
+      "icon": "settings",
+      "summary": "Préparez l’installation et vérifiez les conditions de mise en route avec ECLOSEN.",
+      "audience": "Porteurs de projet qui préparent l’installation de leur équipement.",
+      "steps": [
+        "Préciser la localité et le type d’équipement.",
+        "Confirmer les conditions d’intervention avec ECLOSEN.",
+        "Vérifier les commandes et les consignes du modèle."
+      ],
+      "published": true,
+      "editorialOrder": 2
+    },
+    {
+      "slug": "sav-maintenance",
+      "name": "Service après-vente et maintenance",
+      "icon": "build",
+      "summary": "Identifiez une panne, vérifiez une pièce ou obtenez de l’aide sur votre équipement.",
+      "audience": "Éleveurs qui rencontrent un problème avec leur matériel ou recherchent une pièce compatible.",
+      "steps": [
+        "Transmettre la référence, des photos et une description du problème.",
+        "Faire le point avec l’équipe ECLOSEN.",
+        "Confirmer ensemble l’intervention ou la pièce adaptée."
+      ],
+      "published": true,
+      "editorialOrder": 1
+    }
+  ],
+  "articles": [
+    {
+      "slug": "entretenir-sa-couveuse",
+      "title": "Entretenir sa couveuse entre deux cycles",
+      "category": "Entretien",
+      "summary": "Repérez les éléments à vérifier avant le prochain cycle.",
+      "author": "Équipe ECLOSEN",
+      "sections": [
+        {
+          "title": "Consulter les consignes du fabricant",
+          "text": "Débranchez l’appareil avant l’entretien et suivez les consignes de votre modèle. Laissez l’équipe confirmer la procédure si vous avez un doute sur les composants."
+        },
+        {
+          "title": "Repérer les pièces à contrôler",
+          "text": "Inspectez les plateaux et les paniers. Photographiez les pièces usées et transmettez la référence de votre couveuse au SAV avant de commander un remplacement."
+        }
+      ],
+      "photos": [
+        {
+          "file": "couveuse-exterieur-4x5.png",
+          "alt": "Vue de face d’une couveuse ECLOSEN et de ses paniers"
+        }
+      ],
+      "relatedServices": [
+        "sav-maintenance"
+      ],
+      "published": true,
+      "editorialOrder": 2
+    },
+    {
+      "slug": "preparer-la-poussiniere",
+      "title": "Préparer la poussinière avant l’arrivée des poussins",
+      "category": "Élevage",
+      "summary": "Préparez l’espace, le matériel et votre organisation avant la réception du lot.",
+      "author": "Équipe ECLOSEN",
+      "sections": [
+        {
+          "title": "Vérifier l’espace",
+          "text": "Vérifiez que l’espace et l’équipement correspondent à la taille du lot. Demandez à ECLOSEN de confirmer les conditions de mise en route de votre modèle."
+        },
+        {
+          "title": "Prévoir le matériel",
+          "text": "Préparez les équipements nécessaires avant l’arrivée du lot et vérifiez que vous pouvez les inspecter et les entretenir facilement."
+        }
+      ],
+      "relatedProducts": [
+        "poussiniere"
+      ],
+      "relatedServices": [
+        "formation"
+      ],
+      "published": true,
+      "editorialOrder": 1
+    },
+    {
+      "slug": "preparer-sa-premiere-incubation",
+      "title": "Préparer sa première incubation",
+      "category": "Incubation",
+      "summary": "Les vérifications à faire avant de placer les œufs dans votre couveuse.",
+      "author": "Équipe ECLOSEN",
+      "sections": [
+        {
+          "title": "Vérifier le modèle",
+          "text": "Identifiez la référence, les plateaux et les commandes de votre couveuse. Demandez à ECLOSEN les consignes adaptées à votre équipement et à l’espèce concernée."
+        },
+        {
+          "title": "Préparer un suivi",
+          "text": "Notez la date de mise en couveuse et prévoyez un carnet pour consigner vos observations. Gardez le contact du service après-vente à portée de main."
+        }
+      ],
+      "photos": [
+        {
+          "file": "capture-video-01-interieur-4x5.png",
+          "alt": "Plateaux bleus et intérieur d’une couveuse ECLOSEN"
+        }
+      ],
+      "relatedProducts": [
+        "couveuse-a-paniers"
+      ],
+      "relatedServices": [
+        "formation"
+      ],
+      "published": true,
+      "editorialOrder": 0
+    }
+  ]
+}
