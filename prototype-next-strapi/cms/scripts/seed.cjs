@@ -82,10 +82,10 @@ async function seed() {
     });
 
     const tokenFile = mode === 'local' ? resolve(__dirname, '../../web/.env.local')
-      : process.env.ECLOSEN_CI_TOKEN_FILE ?? '/tmp/eclosen-ci-token';
-    if (mode !== 'production' && !existsSync(tokenFile)) {
+      : process.env.ECLOSEN_TOKEN_FILE ?? process.env.ECLOSEN_CI_TOKEN_FILE ?? '/tmp/eclosen-ci-token';
+    if (!existsSync(tokenFile)) {
       const token = await app.service('admin::api-token').create({
-        kind: 'content-api', type: 'read-only', name: 'Next.js local ECLOSEN', lifespan: null,
+        kind: 'content-api', type: 'read-only', name: `Next.js ${mode} ECLOSEN`, lifespan: null,
       });
       const value = mode === 'local'
         ? `STRAPI_URL=http://127.0.0.1:1337\nSTRAPI_TOKEN=${token.accessKey}\n`

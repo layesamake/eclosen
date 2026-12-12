@@ -1,5 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
+import { readFileSync } from 'node:fs';
 import type { Article, Product, Service } from './content-types';
 
 type StrapiProduct = Omit<Product, 'compatible' | 'price' | 'availability'> & {
@@ -12,7 +13,9 @@ export const imageBase = process.env.STRAPI_PUBLIC_URL ?? process.env.STRAPI_URL
 
 async function entries<T>(collection: string, populate: string[], sort: string): Promise<T[]> {
   const base = process.env.STRAPI_URL;
-  const token = process.env.STRAPI_TOKEN;
+  const token = process.env.STRAPI_TOKEN ?? (process.env.STRAPI_TOKEN_FILE
+    ? readFileSync(process.env.STRAPI_TOKEN_FILE, 'utf8').trim()
+    : undefined);
   if (!base || !token) throw new Error('Renseigner STRAPI_URL et STRAPI_TOKEN pour le prototype ECLOSEN.');
 
   const url = new URL(`/api/${collection}`, base);

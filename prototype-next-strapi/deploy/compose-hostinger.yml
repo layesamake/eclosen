@@ -46,12 +46,46 @@ services:
       postgres: { condition: service_healthy }
     networks: [application, database]
     ports: ['127.0.0.1:1337:1337']
+    volumes:
+      - eclosen_uploads:/app/cms/public/uploads
+      - eclosen_runtime:/runtime
     healthcheck:
       test: [CMD, node, -e, "fetch('http://127.0.0.1:1337/_health').then(r=>process.exit(r.status===204?0:1),()=>process.exit(1))"]
       interval: 5s
       start_period: 30s
       timeout: 4s
       retries: 25
+
+  seed:
+    image: ghcr.io/layesamake/eclosen-cms:${ECLOSEN_RELEASE}
+    restart: "no"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 1337
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${DATABASE_NAME}
+      DATABASE_USER: ${DATABASE_USER}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      DATABASE_SSL: ${DATABASE_SSL:-false}
+      APP_KEYS: ${APP_KEYS}
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET}
+      API_TOKEN_SALT: ${API_TOKEN_SALT}
+      TRANSFER_TOKEN_SALT: ${TRANSFER_TOKEN_SALT}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      MEDIA_PROVIDER: ${MEDIA_PROVIDER:-cloudinary}
+      CLOUDINARY_NAME: ${CLOUDINARY_NAME}
+      CLOUDINARY_KEY: ${CLOUDINARY_KEY}
+      CLOUDINARY_SECRET: ${CLOUDINARY_SECRET}
+      DATABASE_URL: postgres://${DATABASE_USER}:${DATABASE_PASSWORD}@postgres:5432/${DATABASE_NAME}
+      ECLOSEN_SEED_MODE: production
+      ECLOSEN_TOKEN_FILE: /runtime/strapi_token
+    depends_on:
+      cms: { condition: service_healthy }
+    volumes:
+      - eclosen_runtime:/runtime
+    networks: [application, database]
 
   web:
     image: ghcr.io/layesamake/eclosen-web:${ECLOSEN_RELEASE}
@@ -62,9 +96,10 @@ services:
       PORT: 3000
       STRAPI_URL: http://cms:1337
       STRAPI_TOKEN: ${STRAPI_TOKEN}
+      STRAPI_TOKEN_FILE: /runtime/strapi_token
       ECLOSEN_RELEASE: ${ECLOSEN_RELEASE}
     depends_on:
-      cms: { condition: service_healthy }
+      seed: { condition: service_completed_successfully }
     networks: [application, edge]
     ports: ['127.0.0.1:3000:3000']
     healthcheck:
@@ -72,6 +107,8 @@ services:
       interval: 5s
       timeout: 10s
       retries: 20
+    volumes:
+      - eclosen_runtime:/runtime
 
   cloudflared:
     image: cloudflare/cloudflared:2026.12.0
@@ -91,3 +128,5 @@ networks:
 
 volumes:
   eclosen_postgres:
+  eclosen_uploads:
+  eclosen_runtime:
