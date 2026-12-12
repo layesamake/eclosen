@@ -114,6 +114,8 @@ services:
 networks:
   application:
   edge:
+    external: true
+    name: diaba-dev_edge
   database:
     internal: true
 
