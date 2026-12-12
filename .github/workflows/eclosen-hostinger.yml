@@ -31,6 +31,36 @@ jobs:
       - run: npm run check
       - run: bash deploy/check-compose.sh
 
+  images:
+    name: Publier les images Docker
+    needs: verify
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Authentifier GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$GHCR_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Construire et publier Next.js
+        run: |
+          docker build --target web \
+            --tag ghcr.io/layesamake/eclosen-web:${{ github.sha }} \
+            prototype-next-strapi/deploy/..
+          docker push ghcr.io/layesamake/eclosen-web:${{ github.sha }}
+      - name: Construire et publier Strapi
+        run: |
+          docker build --target cms \
+            --tag ghcr.io/layesamake/eclosen-cms:${{ github.sha }} \
+            prototype-next-strapi/deploy/..
+          docker push ghcr.io/layesamake/eclosen-cms:${{ github.sha }}
+
   deploy:
     name: Déployer sur le VPS Hostinger
     needs: verify

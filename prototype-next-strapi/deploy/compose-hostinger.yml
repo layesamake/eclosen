@@ -1,0 +1,93 @@
+name: eclosen
+
+services:
+  postgres:
+    image: postgres:17.12-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      ECLOSEN_DB_APP_PASSWORD: ${ECLOSEN_DB_APP_PASSWORD}
+    volumes:
+      - eclosen_postgres:/var/lib/postgresql/data
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  cms:
+    image: ghcr.io/layesamake/eclosen-cms:${ECLOSEN_RELEASE}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 1337
+      PUBLIC_URL: ${PUBLIC_URL}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${DATABASE_NAME}
+      DATABASE_USER: ${DATABASE_USER}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      DATABASE_SSL: ${DATABASE_SSL:-false}
+      APP_KEYS: ${APP_KEYS}
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET}
+      API_TOKEN_SALT: ${API_TOKEN_SALT}
+      TRANSFER_TOKEN_SALT: ${TRANSFER_TOKEN_SALT}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      MEDIA_PROVIDER: ${MEDIA_PROVIDER:-cloudinary}
+      CLOUDINARY_NAME: ${CLOUDINARY_NAME}
+      CLOUDINARY_KEY: ${CLOUDINARY_KEY}
+      CLOUDINARY_SECRET: ${CLOUDINARY_SECRET}
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [application, database]
+    ports: ['127.0.0.1:1337:1337']
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:1337/_health').then(r=>process.exit(r.status===204?0:1),()=>process.exit(1))"]
+      interval: 5s
+      start_period: 30s
+      timeout: 4s
+      retries: 25
+
+  web:
+    image: ghcr.io/layesamake/eclosen-web:${ECLOSEN_RELEASE}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+      STRAPI_URL: http://cms:1337
+      STRAPI_TOKEN: ${STRAPI_TOKEN}
+      ECLOSEN_RELEASE: ${ECLOSEN_RELEASE}
+    depends_on:
+      cms: { condition: service_healthy }
+    networks: [application, edge]
+    ports: ['127.0.0.1:3000:3000']
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0
+    restart: unless-stopped
+    command: [tunnel, --no-autoupdate, run]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    depends_on:
+      web: { condition: service_healthy }
+    networks: [edge]
+
+networks:
+  application:
+  edge:
+  database:
+    internal: true
+
+volumes:
+  eclosen_postgres:
