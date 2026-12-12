@@ -59,6 +59,8 @@ services:
   seed:
     image: ghcr.io/layesamake/eclosen-cms:${ECLOSEN_RELEASE}
     restart: "no"
+    command: ["sh", "-c", "npm run seed --workspace @eclosen/strapi && chown node:node /runtime/strapi_token"]
+    user: root
     environment:
       NODE_ENV: production
       HOST: 0.0.0.0
@@ -109,16 +111,6 @@ services:
       retries: 20
     volumes:
       - eclosen_runtime:/runtime
-
-  cloudflared:
-    image: cloudflare/cloudflared:2026.12.0
-    restart: unless-stopped
-    command: [tunnel, --no-autoupdate, run]
-    environment:
-      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
-    depends_on:
-      web: { condition: service_healthy }
-    networks: [edge]
 
 networks:
   application:
