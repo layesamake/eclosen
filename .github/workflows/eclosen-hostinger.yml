@@ -51,14 +51,16 @@ jobs:
       - name: Construire et publier Next.js
         run: |
           docker build --target web \
+            --file prototype-next-strapi/deploy/Dockerfile \
             --tag ghcr.io/layesamake/eclosen-web:${{ github.sha }} \
-            prototype-next-strapi/deploy/..
+            prototype-next-strapi
           docker push ghcr.io/layesamake/eclosen-web:${{ github.sha }}
       - name: Construire et publier Strapi
         run: |
           docker build --target cms \
+            --file prototype-next-strapi/deploy/Dockerfile \
             --tag ghcr.io/layesamake/eclosen-cms:${{ github.sha }} \
-            prototype-next-strapi/deploy/..
+            prototype-next-strapi
           docker push ghcr.io/layesamake/eclosen-cms:${{ github.sha }}
 
   deploy:
