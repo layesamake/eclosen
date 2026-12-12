@@ -36,11 +36,16 @@ async function seed() {
             media.set(file, existing.id);
             continue;
           }
-          const [uploaded] = await upload.upload({
-            data: { fileInfo: { alternativeText: alt } },
-            files: { filepath, originalFilename: file, mimetype: 'image/png', size: (await stat(filepath)).size },
-          });
-          media.set(file, uploaded.id);
+          try {
+            const [uploaded] = await upload.upload({
+              data: { fileInfo: { alternativeText: alt } },
+              files: { filepath, originalFilename: file, mimetype: 'image/png', size: (await stat(filepath)).size },
+            });
+            media.set(file, uploaded.id);
+          } catch (error) {
+            console.warn(`Média ignoré (${file}) : ${error.message}`);
+            media.set(file, null);
+          }
         }
       }
     }
@@ -57,7 +62,10 @@ async function seed() {
             continue;
           }
           const data = { ...record };
-          if (photos) data.photos = photos.map(({ file }) => media.get(file));
+          if (photos) {
+            const photoIds = photos.map(({ file }) => media.get(file)).filter(Boolean);
+            if (photoIds.length) data.photos = photoIds;
+          }
           if (editorialOrder !== undefined) data.editorialOrder = editorialOrder;
           if (editorialDate !== undefined && kind === 'articles') data.editorialDate = editorialDate;
           const { documentId } = await documents.create({ data });
